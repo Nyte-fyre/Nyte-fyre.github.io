@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+:root {
+  --midnight: #0a0b14;
+  --surface: #12142a;
+  --surface-2: #1a1d3a;
+  --teal: #2dd4bf;
+  --violet: #8b5cf6;
+  --violet-text: #a78bfa; /* lighter violet for text on dark (AA) */
+  --magenta: #ec4899;
+  --amber: #f59e0b;
+  --text: #e8eaf6;
+  --muted: #8a90b2;
+  --line: rgba(232, 234, 246, 0.1);
+  color-scheme: dark;
+}
+
+@theme {
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --color-midnight: #0a0b14;
+  --color-surface: #12142a;
+  --color-ink: #e8eaf6;
+  --color-muted: #8a90b2;
+  --color-teal: #2dd4bf;
+  --color-violet: #8b5cf6;
+  --color-magenta: #ec4899;
+  --color-amber: #f59e0b;
+}
+
+html {
+  background: var(--midnight);
+  color: var(--text);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+::selection {
+  background: rgba(139, 92, 246, 0.45);
+}
+
+/* Visible focus everywhere (in the base layer so utilities can override it) */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- Aurora background ---------- */
+.aurora {
+  position: fixed;
+  inset: -20vmax;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(70px) saturate(130%);
+  opacity: 0.55;
+}
+.aurora span {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.aurora .a1 { width: 55vmax; height: 38vmax; left: 5%;  top: 0%;  background: radial-gradient(closest-side, rgba(45,212,191,.55), transparent); animation: drift1 38s ease-in-out infinite alternate; }
+.aurora .a2 { width: 50vmax; height: 42vmax; right: 0%; top: 8%;  background: radial-gradient(closest-side, rgba(139,92,246,.6), transparent);  animation: drift2 46s ease-in-out infinite alternate; }
+.aurora .a3 { width: 40vmax; height: 30vmax; left: 30%; top: 45%; background: radial-gradient(closest-side, rgba(236,72,153,.35), transparent); animation: drift3 52s ease-in-out infinite alternate; }
+.aurora .a4 { width: 30vmax; height: 24vmax; left: 0%;  top: 70%; background: radial-gradient(closest-side, rgba(245,158,11,.22), transparent); animation: drift1 60s ease-in-out infinite alternate-reverse; }
+
+@keyframes drift1 { to { transform: translate3d(12vmax, 6vmax, 0) rotate(20deg) scale(1.1); } }
+@keyframes drift2 { to { transform: translate3d(-14vmax, 10vmax, 0) rotate(-25deg) scale(.9); } }
+@keyframes drift3 { to { transform: translate3d(8vmax, -12vmax, 0) rotate(35deg) scale(1.2); } }
+
+/* faint grain/vignette so the mesh doesn't band */
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 80% at 50% 0%, transparent 40%, rgba(10, 11, 20, 0.85) 100%);
+}
+
+/* ---------- Text gradient ---------- */
+.text-aurora {
+  background: linear-gradient(100deg, #e8eaf6 0%, var(--teal) 35%, var(--violet-text) 62%, var(--magenta) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 14s ease-in-out infinite alternate;
+}
+@keyframes sheen { to { background-position: 100% 0; } }
+
+/* ---------- Tiles ---------- */
+.tile {
+  --accent: var(--teal);
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(26, 29, 58, 0.72), rgba(18, 20, 42, 0.62));
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.tile::before {
+  /* cursor-following spotlight */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(420px circle at var(--mx) var(--my),
+      color-mix(in srgb, var(--accent) 26%, transparent), transparent 60%);
+}
+.tile::after {
+  /* spotlight on the border */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(260px circle at var(--mx) var(--my), var(--accent), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.tile:hover::before, .tile:focus-within::before,
+.tile:hover::after, .tile:focus-within::after { opacity: 1; }
+.tile:hover, .tile:focus-within {
+  box-shadow: 0 20px 60px -25px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.tile.is-soon {
+  border-style: dashed;
+  border-color: rgba(138, 144, 178, 0.35);
+  background: rgba(18, 20, 42, 0.45);
+}
+
+/* The stretched body button covers the card; the outbound link sits above it. */
+.tile-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 22px;
+}
+.tile-body:focus-visible { outline: none; }
+.tile-body:focus-visible::after {
+  outline: 2px solid var(--teal);
+  outline-offset: -3px;
+}
+.tile-link { position: relative; z-index: 2; }
+.tile-link .arrow { transition: transform 0.25s cubic-bezier(.2,.8,.2,1); }
+.tile-link:hover .arrow, .tile-link:focus-visible .arrow { transform: translate(3px, -3px); }
+
+/* bento spans */
+.span-2x1 { grid-column: span 1; }
+.span-2x2 { grid-column: span 1; }
+@media (min-width: 640px) {
+  .span-2x1 { grid-column: span 2; }
+  .span-2x2 { grid-column: span 2; grid-row: span 2; }
+}
+
+/* ---------- Status dot ---------- */
+.dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+.dot.pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+  animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
+
+/* ---------- Moon float ---------- */
+.float { animation: float 9s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-14px) rotate(-3deg); } }
+
+/* horizontal chip row scrolls inside itself only */
+.chip-row { scrollbar-width: none; }
+.chip-row::-webkit-scrollbar { display: none; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aurora span, .text-aurora, .float, .dot.pulse::after { animation: none !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

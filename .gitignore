@@ -1,0 +1,7 @@
+node_modules
+dist
+*.local
+.DS_Store
+scripts/discovery-report.*
+HANDOFF.md
+scripts/discover.exclude.json
