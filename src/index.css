@@ -59,8 +59,8 @@ body {
   inset: -20vmax;
   z-index: 0;
   pointer-events: none;
-  filter: blur(70px) saturate(130%);
-  opacity: 0.55;
+  filter: blur(70px) saturate(140%);
+  opacity: 0.7;
 }
 .aurora span {
   position: absolute;

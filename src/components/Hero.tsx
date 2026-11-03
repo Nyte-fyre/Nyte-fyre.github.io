@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Command } from "lucide-react";
 import { MoonMark } from "./MoonMark";
+import { HeroMoon } from "./HeroMoon";
 
 export function Hero({ total, live, building, onSearch }: { total: number; live: number; building: number; onSearch: () => void }) {
   const reduce = useReducedMotion();
@@ -53,10 +54,7 @@ export function Hero({ total, live, building, onSearch }: { total: number; live:
         </div>
 
         <div className="pointer-events-none relative hidden justify-self-center md:block" aria-hidden="true">
-          <div className="float">
-            <div className="absolute inset-0 -z-10 rounded-full bg-violet/30 blur-3xl" />
-            <MoonMark size={220} glow />
-          </div>
+          <HeroMoon size={260} />
         </div>
       </div>
     </header>
