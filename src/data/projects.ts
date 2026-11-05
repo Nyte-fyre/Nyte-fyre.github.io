@@ -136,8 +136,8 @@ export const projects: Project[] = [
     size: "2x1",
     tags: ["GitHub Pages", "Discord", "Guild tools"],
     links: [
-      { label: "Visit", url: "https://nyte-fyre.github.io/Placeholder/", kind: "primary" },
-      { label: "GitHub", url: "https://github.com/Nyte-fyre/Placeholder", kind: "github" },
+      { label: "Visit", url: "https://nyte-fyre.github.io/FWD/", kind: "primary" },
+      { label: "GitHub", url: "https://github.com/Nyte-fyre/FWD", kind: "github" },
     ],
   },
   {
@@ -149,7 +149,7 @@ export const projects: Project[] = [
     category: "tool",
     status: "live",
     tags: ["Cloudflare Workers", "Discord", "Raid-Helper"],
-    links: [{ label: "See it on the guild site", url: "https://nyte-fyre.github.io/Placeholder/", kind: "primary" }],
+    links: [{ label: "See it on the guild site", url: "https://nyte-fyre.github.io/FWD/", kind: "primary" }],
   },
   {
     id: "lord-of-the-manor",
