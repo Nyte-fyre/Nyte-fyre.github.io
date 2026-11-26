@@ -100,6 +100,21 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "nyte-frames",
+    title: "Nyte Frames",
+    tagline: "Flat, resizable unit frames, sorted tank, healer, DPS.",
+    description:
+      "A clean unit frame replacement for WoW: Forever: player, target, focus, party, raid (up to 25) and boss frames, with party and raid columns sorted by role. Shows incoming heals, absorbs, debuff highlights, cast bars with a latency zone and mana tick sparks, and every frame can be unlocked, dragged and resized.",
+    category: "addon",
+    status: "live",
+    size: "2x1",
+    tags: ["Lua", "WoW: Forever", "Unit frames", "CurseForge"],
+    links: [
+      { label: "CurseForge", url: "https://www.curseforge.com/wow/addons/nyte-frames", kind: "primary" },
+      { label: "GitHub", url: "https://github.com/Nyte-fyre/Nyte-Frames", kind: "github" },
+    ],
+  },
+  {
     id: "healer-threat",
     title: "Healer Threat",
     tagline: "Warns you before you pull aggro.",
@@ -178,6 +193,21 @@ export const projects: Project[] = [
     links: [
       { label: "Play", url: "https://nyte-fyre.github.io/Sound-Garden/", kind: "primary" },
       { label: "GitHub", url: "https://github.com/Nyte-fyre/Sound-Garden", kind: "github" },
+    ],
+  },
+  {
+    id: "batgasm-casino-tracker",
+    title: "Batgasm Casino Tracker",
+    tagline: "Type your Twitch name, see your !gamble stats.",
+    description:
+      "A stats dashboard for the !gamble command in twitch.tv/batgasm. A small Cloudflare Worker reads the chat (read-only), so anyone can type their Twitch name and see their rolls, win rate, biggest wins and losses and a Bat-Coin balance line. Stream points only, no real money.",
+    category: "web",
+    status: "live",
+    size: "2x1",
+    tags: ["Twitch", "Cloudflare Workers", "Dashboard"],
+    links: [
+      { label: "Open", url: "https://nyte-fyre.github.io/batgasm-tracker/", kind: "primary" },
+      { label: "GitHub", url: "https://github.com/Nyte-fyre/batgasm-tracker", kind: "github" },
     ],
   },
   {
