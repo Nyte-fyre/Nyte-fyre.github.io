@@ -40,6 +40,22 @@ export const projects: Project[] = [
     links: [{ label: "Visit the shop", url: "https://www.etsy.com/shop/NyteMooseByNyte", kind: "primary" }],
   },
   {
+    id: "nyte-frames",
+    title: "Nyte Frames",
+    tagline: "Flat, resizable unit frames, sorted tank, healer, DPS.",
+    description:
+      "A clean unit frame replacement for WoW: Forever: player, target, focus, party, raid (up to 25) and boss frames, with party and raid columns sorted by role. Shows incoming heals, absorbs, debuff highlights, cast bars with a latency zone and mana tick sparks, and every frame can be unlocked, dragged and resized.",
+    category: "addon",
+    status: "live",
+    featured: true,
+    size: "2x2",
+    tags: ["Lua", "WoW: Forever", "Unit frames", "CurseForge"],
+    links: [
+      { label: "CurseForge", url: "https://www.curseforge.com/wow/addons/nyte-frames", kind: "primary" },
+      { label: "GitHub", url: "https://github.com/Nyte-fyre/Nyte-Frames", kind: "github" },
+    ],
+  },
+  {
     id: "paladinkit",
     title: "Nyte Lyte's Paladin Toolkit",
     tagline: "One Paladin addon: blessings, seals, buffs and cooldowns.",
@@ -100,21 +116,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "nyte-frames",
-    title: "Nyte Frames",
-    tagline: "Flat, resizable unit frames, sorted tank, healer, DPS.",
-    description:
-      "A clean unit frame replacement for WoW: Forever: player, target, focus, party, raid (up to 25) and boss frames, with party and raid columns sorted by role. Shows incoming heals, absorbs, debuff highlights, cast bars with a latency zone and mana tick sparks, and every frame can be unlocked, dragged and resized.",
-    category: "addon",
-    status: "live",
-    size: "2x1",
-    tags: ["Lua", "WoW: Forever", "Unit frames", "CurseForge"],
-    links: [
-      { label: "CurseForge", url: "https://www.curseforge.com/wow/addons/nyte-frames", kind: "primary" },
-      { label: "GitHub", url: "https://github.com/Nyte-fyre/Nyte-Frames", kind: "github" },
-    ],
-  },
-  {
     id: "healer-threat",
     title: "Healer Threat",
     tagline: "Warns you before you pull aggro.",
@@ -163,6 +164,7 @@ export const projects: Project[] = [
       "A Cloudflare Worker that runs the guild's Discord bot: slash commands, website applications, Discord sign-in for members, Raid-Helper calendar sync and raid attendance. It also feeds the guild website its live recruitment and raid data.",
     category: "tool",
     status: "live",
+    size: "2x1",
     tags: ["Cloudflare Workers", "Discord", "Raid-Helper"],
     links: [{ label: "See it on the guild site", url: "https://nyte-fyre.github.io/FWD/", kind: "primary" }],
   },
@@ -174,6 +176,7 @@ export const projects: Project[] = [
       "A clicker and idle game: gather resources, grow your population, research upgrades and keep the people happy while the chronicle records your manor's story. Achievements and milestones mark the way.",
     category: "creative",
     status: "live",
+    size: "2x1",
     tags: ["Idle game", "HTML", "JavaScript"],
     links: [
       { label: "Play", url: "https://nyte-fyre.github.io/lord-of-the-manor/", kind: "primary" },
@@ -217,9 +220,11 @@ export const projects: Project[] = [
     description:
       "An AI-generated music project released under the artist name Nyte Sky on the Nyte Sky Records label, distributed through RouteNote to the major streaming platforms.",
     category: "creative",
-    status: "building",
-    tags: ["Music", "AI", "Hip hop", "RouteNote"],
-    links: [{ label: "Listen", url: null, kind: "primary" }], // TODO: streaming link once released
+    status: "live",
+    // Hidden until more songs are out: flip to false (or delete this line) to show it.
+    hidden: true,
+    tags: ["Music", "AI", "Hip hop", "Spotify"],
+    links: [{ label: "Listen on Spotify", url: "https://open.spotify.com/artist/6m2EVkiJMwt1VBChzw9KLv", kind: "primary" }],
   },
 
   // ---- In the lab (planned / early) ----
