@@ -25,19 +25,22 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-  // ---- Featured ----
+  // ---- Featured (in this order; the first one gets the big tile) ----
   {
-    id: "nyte-moose-shop",
-    title: "Nyte Moose",
-    tagline: "Printable wall art, generated on a local GPU.",
+    id: "paladinkit",
+    title: "Nyte Lyte's Paladin Toolkit",
+    tagline: "One Paladin addon: blessings, seals, buffs and cooldowns.",
     description:
-      "An Etsy shop of printable wall art made on a local GPU with ComfyUI and run through an automated Claude Code pipeline, from prompt batches to finished listing kits. Winter botanicals are first, with nursery animals, fictional travel posters, minimalist abstract, cottagecore kitchen and ocean scenes to follow.",
-    category: "shop",
+      "An all-in-one Paladin addon for WoW: Forever. It combines PallyPower-style blessing coordination with WeakAuras-style tracking: seal timer, missing buffs like Righteous Fury, Kings and Might, and cooldowns. A spec setting tailors it to Holy, Protection or Retribution, and every piece can be switched off.",
+    category: "addon",
     status: "live",
     featured: true,
     size: "2x2",
-    tags: ["Etsy", "ComfyUI", "Claude Code", "Printables"],
-    links: [{ label: "Visit the shop", url: "https://www.etsy.com/shop/NyteMooseByNyte", kind: "primary" }],
+    tags: ["Lua", "WoW: Forever", "Paladin", "CurseForge"],
+    links: [
+      { label: "CurseForge", url: "https://www.curseforge.com/wow/addons/nyte-lytes-paladin-toolkit", kind: "primary" },
+      { label: "GitHub", url: "https://github.com/Nyte-fyre/NyteLytePaladinToolkit", kind: "github" },
+    ],
   },
   {
     id: "nyte-frames",
@@ -48,7 +51,6 @@ export const projects: Project[] = [
     category: "addon",
     status: "live",
     featured: true,
-    size: "2x2",
     tags: ["Lua", "WoW: Forever", "Unit frames", "CurseForge"],
     links: [
       { label: "CurseForge", url: "https://www.curseforge.com/wow/addons/nyte-frames", kind: "primary" },
@@ -56,20 +58,60 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "paladinkit",
-    title: "Nyte Lyte's Paladin Toolkit",
-    tagline: "One Paladin addon: blessings, seals, buffs and cooldowns.",
+    id: "guild-website",
+    title: "Guild Website",
+    tagline: "A recruitment site for a WoW: Forever raiding guild.",
     description:
-      "An all-in-one Paladin addon for WoW: Forever. It combines PallyPower-style blessing coordination with WeakAuras-style tracking: seal timer, missing buffs like Righteous Fury, Kings and Might, and cooldowns. A spec setting tailors it to Holy, Protection or Retribution, and every piece can be switched off.",
-    category: "addon",
+      "The guild's public site: raid schedule, rules, officer bios and an application form that posts straight into Discord. It reads live recruitment and raid sign-ups from the guild bot, so officers update it from Discord instead of editing code.",
+    category: "web",
     status: "live",
     featured: true,
-    size: "2x1",
-    tags: ["Lua", "WoW: Forever", "Paladin", "CurseForge"],
+    tags: ["GitHub Pages", "Discord", "Guild tools"],
     links: [
-      { label: "CurseForge", url: "https://www.curseforge.com/wow/addons/nyte-lytes-paladin-toolkit", kind: "primary" },
-      { label: "GitHub", url: "https://github.com/Nyte-fyre/NyteLytePaladinToolkit", kind: "github" },
+      { label: "Visit", url: "https://nyte-fyre.github.io/FWD/", kind: "primary" },
+      { label: "GitHub", url: "https://github.com/Nyte-fyre/FWD", kind: "github" },
     ],
+  },
+  {
+    id: "guild-discord-bot",
+    title: "Guild Bot",
+    tagline: "Discord commands, applications and raid attendance.",
+    description:
+      "A Cloudflare Worker that runs the guild's Discord bot: slash commands, website applications, Discord sign-in for members, Raid-Helper calendar sync and raid attendance. It also feeds the guild website its live recruitment and raid data.",
+    category: "tool",
+    status: "live",
+    featured: true,
+    tags: ["Cloudflare Workers", "Discord", "Raid-Helper"],
+    links: [{ label: "See it on the guild site", url: "https://nyte-fyre.github.io/FWD/", kind: "primary" }],
+  },
+  {
+    id: "batgasm-casino-tracker",
+    title: "Batgasm Casino Tracker",
+    tagline: "Type your Twitch name, see your !gamble stats.",
+    description:
+      "A stats dashboard for the !gamble command in twitch.tv/batgasm. A small Cloudflare Worker reads the chat (read-only), so anyone can type their Twitch name and see their rolls, win rate, biggest wins and losses and a Bat-Coin balance line. Stream points only, no real money.",
+    category: "web",
+    status: "live",
+    featured: true,
+    tags: ["Twitch", "Cloudflare Workers", "Dashboard"],
+    links: [
+      { label: "Open", url: "https://nyte-fyre.github.io/batgasm-tracker/", kind: "primary" },
+      { label: "GitHub", url: "https://github.com/Nyte-fyre/batgasm-tracker", kind: "github" },
+    ],
+  },
+
+  // ---- Everything else ----
+  {
+    id: "nyte-moose-shop",
+    title: "Nyte Moose",
+    tagline: "Printable wall art, generated on a local GPU.",
+    description:
+      "An Etsy shop of printable wall art made on a local GPU with ComfyUI and run through an automated Claude Code pipeline, from prompt batches to finished listing kits. Winter botanicals are first, with nursery animals, fictional travel posters, minimalist abstract, cottagecore kitchen and ocean scenes to follow.",
+    category: "shop",
+    status: "live",
+    size: "2x2",
+    tags: ["Etsy", "ComfyUI", "Claude Code", "Printables"],
+    links: [{ label: "Visit the shop", url: "https://www.etsy.com/shop/NyteMooseByNyte", kind: "primary" }],
   },
   {
     id: "boss-fight-sim",
@@ -79,13 +121,10 @@ export const projects: Project[] = [
       "A browser-based 3D simulator of WoW movement and boss mechanics for practicing raid tactics. Classic Onyxia is the first full fight, in a lair traced from the real room, with a Protection Paladin kit, raid bots, replays, Warcraft Logs playback and live two-player multiplayer.",
     category: "tool",
     status: "live",
-    featured: true,
     size: "2x1",
     tags: ["Three.js", "TypeScript", "Multiplayer", "Raid tactics"],
     links: [{ label: "Play in the browser", url: "https://boss-sim.nytefyre.workers.dev", kind: "primary" }],
   },
-
-  // ---- Main grid ----
   {
     id: "reagentroute",
     title: "ReagentRoute",
@@ -142,33 +181,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "guild-website",
-    title: "Guild Website",
-    tagline: "A recruitment site for a WoW: Forever raiding guild.",
-    description:
-      "The guild's public site: raid schedule, rules, officer bios and an application form that posts straight into Discord. It reads live recruitment and raid sign-ups from the guild bot, so officers update it from Discord instead of editing code.",
-    category: "web",
-    status: "live",
-    size: "2x1",
-    tags: ["GitHub Pages", "Discord", "Guild tools"],
-    links: [
-      { label: "Visit", url: "https://nyte-fyre.github.io/FWD/", kind: "primary" },
-      { label: "GitHub", url: "https://github.com/Nyte-fyre/FWD", kind: "github" },
-    ],
-  },
-  {
-    id: "guild-discord-bot",
-    title: "Guild Bot",
-    tagline: "Discord commands, applications and raid attendance.",
-    description:
-      "A Cloudflare Worker that runs the guild's Discord bot: slash commands, website applications, Discord sign-in for members, Raid-Helper calendar sync and raid attendance. It also feeds the guild website its live recruitment and raid data.",
-    category: "tool",
-    status: "live",
-    size: "2x1",
-    tags: ["Cloudflare Workers", "Discord", "Raid-Helper"],
-    links: [{ label: "See it on the guild site", url: "https://nyte-fyre.github.io/FWD/", kind: "primary" }],
-  },
-  {
     id: "lord-of-the-manor",
     title: "Lord of the Manor",
     tagline: "A medieval idle game in the browser.",
@@ -196,21 +208,6 @@ export const projects: Project[] = [
     links: [
       { label: "Play", url: "https://nyte-fyre.github.io/Sound-Garden/", kind: "primary" },
       { label: "GitHub", url: "https://github.com/Nyte-fyre/Sound-Garden", kind: "github" },
-    ],
-  },
-  {
-    id: "batgasm-casino-tracker",
-    title: "Batgasm Casino Tracker",
-    tagline: "Type your Twitch name, see your !gamble stats.",
-    description:
-      "A stats dashboard for the !gamble command in twitch.tv/batgasm. A small Cloudflare Worker reads the chat (read-only), so anyone can type their Twitch name and see their rolls, win rate, biggest wins and losses and a Bat-Coin balance line. Stream points only, no real money.",
-    category: "web",
-    status: "live",
-    size: "2x1",
-    tags: ["Twitch", "Cloudflare Workers", "Dashboard"],
-    links: [
-      { label: "Open", url: "https://nyte-fyre.github.io/batgasm-tracker/", kind: "primary" },
-      { label: "GitHub", url: "https://github.com/Nyte-fyre/batgasm-tracker", kind: "github" },
     ],
   },
   {
