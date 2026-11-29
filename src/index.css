@@ -196,6 +196,15 @@ body {
 .chip-row::-webkit-scrollbar { display: none; }
 
 /* ---------- Reduced motion ---------- */
+/* Real screenshots / product photos on a tile */
+.tile-shot {
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(0 0 0 / 0.4), 0 0 36px -10px var(--accent);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .aurora span, .text-aurora, .float, .dot.pulse::after { animation: none !important; }

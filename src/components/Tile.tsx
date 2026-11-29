@@ -24,6 +24,7 @@ export function Tile({
   const link = mainLink(project);
   const soon = !link;
   const big = size === "2x2";
+  const shots = project.images?.length ? project.images : null;
 
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
@@ -70,7 +71,7 @@ export function Tile({
       >
         {/* generated art */}
         <div
-          className={`pointer-events-none absolute inset-x-0 top-0 ${big ? "h-[62%]" : "h-[44%]"} opacity-70 transition-opacity duration-500 group-hover:opacity-100`}
+          className={`pointer-events-none absolute inset-x-0 top-0 ${big ? "h-[62%]" : "h-[44%]"} ${shots ? "opacity-45" : "opacity-70"} transition-opacity duration-500 group-hover:opacity-100`}
           style={{ maskImage: "linear-gradient(to bottom, #000 20%, transparent 95%)", WebkitMaskImage: "linear-gradient(to bottom, #000 20%, transparent 95%)" }}
         >
           <Constellation seed={project.id} accent={accent} big={big} />
@@ -80,6 +81,28 @@ export function Tile({
           <CategoryBadge category={project.category} />
           <StatusBadge status={project.status} />
         </div>
+
+        {/* real pictures: a main shot, with an optional second one overlapping its corner */}
+        {shots && (
+          <div className={`pointer-events-none relative mx-6 mt-4 flex-1 ${big ? "min-h-[210px]" : "min-h-[150px]"} sm:mx-8`} aria-hidden="true">
+            <img
+              src={shots[0].src}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="tile-shot absolute left-0 top-1/2 max-h-full max-w-[84%] -translate-y-1/2 -rotate-2 group-hover:rotate-0"
+            />
+            {shots[1] && (
+              <img
+                src={shots[1].src}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="tile-shot absolute bottom-0 right-0 max-h-[64%] max-w-[40%] w-auto rotate-3 group-hover:rotate-1 group-hover:scale-105"
+              />
+            )}
+          </div>
+        )}
 
         <div className={`relative mt-auto flex flex-col gap-3 p-5 ${big ? "sm:p-7" : ""}`}>
           <div>

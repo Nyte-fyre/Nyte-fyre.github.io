@@ -22,6 +22,9 @@ export interface Project {
   tags: string[];
   links: ProjectLink[];
   hidden?: boolean;
+  // Optional pictures (files in public/projects/). The first is the main one on the tile,
+  // a second one overlaps it; the detail drawer shows them all.
+  images?: { src: string; alt: string }[];
 }
 
 export const projects: Project[] = [
@@ -37,6 +40,10 @@ export const projects: Project[] = [
     featured: true,
     size: "2x2",
     tags: ["Lua", "WoW: Forever", "Paladin", "CurseForge"],
+    images: [
+      { src: "projects/paladinkit-settings.webp", alt: "The Paladin Toolkit settings window: spec buttons, a module checklist per spec and display options" },
+      { src: "projects/paladinkit-blessings.webp", alt: "The Blessing Assignments grid, with one Blessing picked for each class and an Aura" },
+    ],
     links: [
       { label: "CurseForge", url: "https://www.curseforge.com/wow/addons/nyte-lytes-paladin-toolkit", kind: "primary" },
       { label: "GitHub", url: "https://github.com/Nyte-fyre/NyteLytePaladinToolkit", kind: "github" },
@@ -111,6 +118,10 @@ export const projects: Project[] = [
     status: "live",
     size: "2x2",
     tags: ["Etsy", "ComfyUI", "Claude Code", "Printables"],
+    images: [
+      { src: "projects/nyte-moose-wall.webp", alt: "Three framed Christmas botanical prints, holly, poinsettia and pomegranate, hung above a bed" },
+      { src: "projects/nyte-moose-poinsettia.webp", alt: "A watercolor poinsettia print on warm vintage-style paper" },
+    ],
     links: [{ label: "Visit the shop", url: "https://www.etsy.com/shop/NyteMooseByNyte", kind: "primary" }],
   },
   {

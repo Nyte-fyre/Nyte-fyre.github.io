@@ -72,6 +72,19 @@ export function Drawer({ project, onClose, returnTo }: { project: Project | null
               <p className="mt-2 text-[#c3c7e2]">{project.tagline}</p>
               <p className="mt-5 leading-relaxed text-[#b4b9d6]">{project.description}</p>
 
+              {project.images?.length ? (
+                <>
+                  <h3 className="mt-8 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Pictures</h3>
+                  <ul className="mt-3 flex flex-col gap-3">
+                    {project.images.map((img) => (
+                      <li key={img.src}>
+                        <img src={img.src} alt={img.alt} loading="lazy" decoding="async" className="mx-auto h-auto max-h-80 w-auto max-w-full rounded-xl border border-white/12" />
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+
               <h3 className="mt-8 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Built with</h3>
               <ul className="mt-3 flex flex-wrap gap-1.5">
                 {project.tags.map((t) => <li key={t}><Tag>{t}</Tag></li>)}
